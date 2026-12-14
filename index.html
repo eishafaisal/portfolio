@@ -214,7 +214,7 @@ body.studio-on .head{opacity:1;transform:none}
   <small>You can also drag with your finger.</small>
 </div>
 
-<section class="hero"><div><h1>I’m still someone who <em>could have.</em></h1><p class="sub"><span class="sr">A final-year immersive installation on self-sabotaging behaviour</span><span id="out" aria-hidden="true">A final-year immersive installation on self-sabotaging behaviour</span></p></div></section>
+<section class="hero"><div><h1>I’m still someone who <em>could have.</em></h1><p class="sub"><span class="sr">An immersive installation on self-sabotaging behaviour</span><span id="out" aria-hidden="true">An immersive installation on self-sabotaging behaviour</span></p></div></section>
 <div id="a" aria-label="Installation"></div>
 <section class="studio"><h2 class="head">Other work</h2><div id="b" aria-label="Other work"></div><footer><span>Eisha Faisal</span><a href="mailto:eisha.faisal02@gmail.com">eisha.faisal02@gmail.com</a></footer></section>
 
@@ -241,7 +241,7 @@ const PRACTICE = [
   {t:"Hidden Self",m:"Cloth, duct tape, wool, mannequin head, wig, gloves, shoes, lino prints, acrylic paint, chart paper",s:"5 feet tall",d:"2024",img:"images/hidden-self.jpg",r:"1595/2576",room:4},
   {t:"Defective Piece",m:"Lino print",s:"A3",d:"2024",img:"images/defective-piece.jpg",r:"2576/1978",room:5},
   {t:"Mixed Media Animation",m:"Mixed media animation",s:"5 seconds, looped",d:"2024",video:"images/mixed-media-animation.mp4",img:"images/mixed-media-animation.jpg",r:"16/9",room:5},
-  {t:"Ampersand Volume II",m:"Stop motion animation, made for Rohama Malik and The Peepul Press",s:"49 seconds",d:"2026",img:"images/ampersand-stop-motion.jpg",r:"4/3",film:IG("DgFevLkI2eh"),ig:true,room:6}
+  {t:"Stop Motion for Rohama Malik’s Ampersand, Volume II",m:"Stop motion animation, photographed and edited by the artist",s:"49 seconds",d:"2026",img:"images/ampersand-stop-motion.jpg",r:"4/3",film:IG("DgFevLkI2eh"),ig:true,room:6}
 ];
 /* ---------- */
 const WORKS=[...INSTALL,...PRACTICE];
@@ -381,7 +381,7 @@ lb.onclick=()=>{const on=document.body.classList.toggle('lit');lt=on?1:0;ls_.tex
 
 /* subheading: types itself, stumbles on "self-sabotaging", erases it, then gets it right */
 (async()=>{
-  const out=document.getElementById('out'),FULL='A final-year immersive installation on self-sabotaging behaviour',HEAD='A final-year immersive installation on ';
+  const out=document.getElementById('out'),FULL='An immersive installation on self-sabotaging behaviour',HEAD='An immersive installation on ';
   if(calm){out.parentNode.classList.add('done');return}
   let txt='';out.textContent='';
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
