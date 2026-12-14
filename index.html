@@ -67,18 +67,24 @@ dialog::backdrop{background:rgba(10,6,8,.95)}
 .stage{display:flex;justify-content:center;align-items:center}
 .lens{position:relative;line-height:0;touch-action:none}
 .stage img,.stage video{display:block}
-.stage img,.stage video,.stage .ph{height:auto;width:min(92vw,calc(70vh*var(--ar)))}
-.stage iframe{border:0;display:block;width:min(92vw,calc(70vh*1.78));aspect-ratio:16/9;background:#0a0608}
+.stage img,.stage video,.stage .ph{height:auto;width:min(84vw,calc(70vh*var(--ar)))}
+.stage iframe{border:0;display:block;width:min(84vw,calc(70vh*1.78));aspect-ratio:16/9;background:#0a0608}
 /* Instagram's player: the reel plus Instagram's own name bar and buttons. It reports its height, and we follow it */
 .stage iframe.ig{aspect-ratio:auto;width:min(92vw,520px,calc((78vh - 200px)*4/3));height:calc(min(92vw,520px,calc((78vh - 200px)*4/3))*.75 + 170px);background:#fff;border-radius:6px}
 .cap{text-align:center}
 .cap h2{font:italic 400 2rem/1.1 'Instrument Serif',Georgia,serif;margin:16px 0 4px}
-.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:28px;width:min(520px,92vw);margin-top:18px}
+.bar{display:flex;justify-content:center;width:min(520px,92vw);margin-top:18px}
+/* previous / next: quiet arrows either side of the piece */
+.view{position:relative;width:100%;display:flex;justify-content:center}
+.arr{position:absolute;top:50%;z-index:6;width:46px;height:46px;margin-top:-23px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(243,223,181,.3);background:rgba(20,13,16,.35);transition:border-color .3s,background .3s}
+.arr svg{width:20px;height:20px;fill:none;stroke:#f3dfb5;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.arr:hover{border-color:rgba(243,223,181,.8);background:rgba(20,13,16,.6)}
+#prev{left:0}#next{right:0}
+dialog.full .arr{display:none}
 /* "tap for full screen": a small label on the piece that fades away, so it takes no space of its own */
 .ftip{position:absolute;z-index:4;left:50%;bottom:12px;transform:translateX(-50%);line-height:1;padding:7px 12px;border-radius:99px;font-size:12px;white-space:nowrap;color:#f3dfb5;background:rgba(20,13,16,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);pointer-events:none;animation:fade .8s 3s forwards}
 dialog.full .ftip,.stage:fullscreen .ftip{display:none}
 .lens,.poster{cursor:zoom-in}
-.bar #prev{justify-self:start}.bar #next{justify-self:end}
 /* full screen: the piece alone on black */
 .stage:fullscreen{background:#0a0608;width:100vw;height:100vh}
 .stage:fullscreen img,.stage:fullscreen video,.stage:fullscreen .poster{width:min(100vw,calc(100vh*var(--ar)))!important}
@@ -130,7 +136,7 @@ html{scroll-snap-type:y proximity;scroll-padding-top:64px} /* rooms settle centr
 .play svg{width:34%;height:34%;margin-left:6%;fill:#f3dfb5}
 .film:hover .play,.film:focus-visible .play{transform:scale(1.08);background:rgba(243,223,181,.92);box-shadow:0 0 0 14px rgba(243,223,181,.14),0 10px 40px rgba(0,0,0,.5)}
 .film:hover .play svg,.film:focus-visible .play svg{fill:#140d10}
-.poster{position:relative;line-height:0;display:block;width:min(92vw,calc(70vh*var(--ar)))}
+.poster{position:relative;line-height:0;display:block;width:min(84vw,calc(70vh*var(--ar)))}
 .poster img{width:100%!important;height:auto!important}
 /* pause / play for the looping animation */
 .vt{position:absolute;z-index:2;left:12px;top:12px;display:flex;align-items:center;gap:7px;padding:6px 12px 6px 10px;border-radius:99px;font-size:13px;line-height:1;color:#f3dfb5;background:rgba(20,13,16,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
@@ -194,6 +200,10 @@ body.studio-on .head{opacity:1;transform:none}
   .cap h2{font-size:1.5rem;margin:0 0 2px}
   .bar{gap:12px;width:100%;margin-top:auto;padding-top:8px}
   .bar button{padding:10px 0}
+  /* on phones the arrows sit over the edges of the piece, a little smaller */
+  .arr{width:38px;height:38px;margin-top:-19px;background:rgba(20,13,16,.55)}
+  .arr svg{width:17px;height:17px}
+  #prev{left:4px}#next{right:4px}
 }
 @media(hover:none){.lens{touch-action:pan-y}}
 </style>
@@ -218,7 +228,7 @@ body.studio-on .head{opacity:1;transform:none}
 <div id="a" aria-label="Installation"></div>
 <section class="studio"><h2 class="head">Other work</h2><div id="b" aria-label="Other work"></div><footer><span>Eisha Faisal</span><a href="mailto:eisha.faisal02@gmail.com">eisha.faisal02@gmail.com</a></footer></section>
 
-<dialog id="d" aria-label="Work detail"><div class="in"><div class="stage"></div><div class="cap"></div><div class="bar"><button id="prev" type="button">Previous</button><button id="close" type="button">Close</button><button id="next" type="button">Next</button></div></div></dialog>
+<dialog id="d" aria-label="Work detail"><div class="in"><div class="view"><button id="prev" class="arr" type="button" aria-label="Previous piece"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="stage"></div><button id="next" class="arr" type="button" aria-label="Next piece"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="cap"></div><div class="bar"><button id="close" type="button">Close</button></div></div></dialog>
 
 <script>
 /* EDIT HERE. Ruskin asks for title, medium, size and date only, so keep captions to those. */
@@ -497,7 +507,7 @@ d.addEventListener('close',()=>{st.innerHTML='';if(fsEl())(document.exitFullscre
 d.addEventListener('click',e=>{
   if(isFull())return; /* in full screen, taps are handled by the zoom code above */
   if(e.target.closest('.lens,.poster')&&!e.target.closest('.vt')&&zt()){full(e);return} /* tap the piece: full screen */
-  if(!e.target.closest('.lens,.poster,iframe,.cap,.bar,.ph,.tip'))d.close()});
+  if(!e.target.closest('.lens,.poster,iframe,.cap,.bar,.arr,.ph,.tip'))d.close()});
 /* swipe left / right between pieces on phones */
 let sx=null,sy=0;
 st.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
