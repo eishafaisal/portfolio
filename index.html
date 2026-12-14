@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Eisha Faisal</title>
-<meta name="description" content="Fine Art portfolio of Eisha Faisal: an immersive installation on self-sabotage, shown by spotlight, and other work on low self-worth.">
+<meta name="description" content="Fine Art portfolio of Eisha Faisal: an immersive installation on self-sabotage, shown by spotlight, and other work.">
 <meta name="theme-color" content="#140d10">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -69,6 +69,8 @@ dialog::backdrop{background:rgba(10,6,8,.95)}
 .stage img,.stage video{display:block}
 .stage img,.stage video,.stage .ph{height:auto;width:min(92vw,calc(70vh*var(--ar)))}
 .stage iframe{border:0;display:block;width:min(92vw,calc(70vh*1.78));aspect-ratio:16/9;background:#0a0608}
+/* Instagram's player: the reel plus Instagram's own name bar and buttons. It reports its height, and we follow it */
+.stage iframe.ig{aspect-ratio:auto;width:min(92vw,520px,calc((78vh - 200px)*4/3));height:calc(min(92vw,520px,calc((78vh - 200px)*4/3))*.75 + 170px);background:#fff;border-radius:6px}
 .cap{text-align:center}
 .cap h2{font:italic 400 2rem/1.1 'Instrument Serif',Georgia,serif;margin:16px 0 4px}
 .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:28px;width:min(520px,92vw);margin-top:18px}
@@ -186,6 +188,7 @@ body.studio-on .head{opacity:1;transform:none}
   .stage img,.stage video,.stage .ph,.poster{width:min(calc(100vw - 32px),calc(56svh*var(--ar)))}
   .stage{padding-top:4.5svh} /* room for the hanging bulb above the piece */
   .stage iframe{width:calc(100vw - 32px)}
+  .stage iframe.ig{width:min(calc(100vw - 32px),calc((100svh - 330px)*4/3))}
   .bulb::before{height:3.5svh}
   .cap{padding-top:12px}
   .cap h2{font-size:1.5rem;margin:0 0 2px}
@@ -213,14 +216,14 @@ body.studio-on .head{opacity:1;transform:none}
 
 <section class="hero"><div><h1>I’m still someone who <em>could have.</em></h1><p class="sub"><span class="sr">A final-year immersive installation on self-sabotaging behaviour</span><span id="out" aria-hidden="true">A final-year immersive installation on self-sabotaging behaviour</span></p></div></section>
 <div id="a" aria-label="Installation"></div>
-<section class="studio"><h2 class="head">Other work on low self-worth</h2><div id="b" aria-label="Other work"></div><footer><span>Eisha Faisal</span><a href="mailto:eisha.faisal02@gmail.com">eisha.faisal02@gmail.com</a></footer></section>
+<section class="studio"><h2 class="head">Other work</h2><div id="b" aria-label="Other work"></div><footer><span>Eisha Faisal</span><a href="mailto:eisha.faisal02@gmail.com">eisha.faisal02@gmail.com</a></footer></section>
 
 <dialog id="d" aria-label="Work detail"><div class="in"><div class="stage"></div><div class="cap"></div><div class="bar"><button id="prev" type="button">Previous</button><button id="close" type="button">Close</button><button id="next" type="button">Next</button></div></div></dialog>
 
 <script>
 /* EDIT HERE. Ruskin asks for title, medium, size and date only, so keep captions to those. */
-/* the walkthrough plays inside the site, in YouTube's player (the privacy-friendly version, no cookies until play) */
-const VIDEO_SRC = "https://www.youtube-nocookie.com/embed/A2f-F4M5cWc?rel=0&playsinline=1";
+/* videos that play inside the site: YouTube (privacy-friendly version, starts on open) and Instagram (starts when you press play) */
+const YT = id=>`https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&autoplay=1`, IG = id=>`https://www.instagram.com/reel/${id}/embed/`;
 /* img: path or URL of your photo. r: shape of the image, width/height (3/4 portrait, 1/1 square, 4/3 landscape)
    video: a short looping clip (img is then its first frame) */
 const INSTALL = [ /* room: pieces with the same number share one screen */
@@ -230,14 +233,15 @@ const INSTALL = [ /* room: pieces with the same number share one screen */
   {t:"Sabotaged Stop Motion",m:"Cardboard, modelling clay, acrylic paint, wire, wire mesh, plastic mesh, handmade paper, wood, laces, miniature newspapers, mirror, small objects",s:"5 feet tall",d:"2026",img:"images/sabotaged-stop-motion.jpg",r:"3/4",room:1},
   {t:"Sabotaged Paintings",m:"Canvas, acrylic paint, wood",s:"5 feet tall",d:"2026",img:"images/sabotaged-paintings.jpg",r:"3/4",room:2},
   {t:"Childhood Drawing",m:"Oil pastels, paper, wood, wire, papier-mâché, modelling paste, nails, washers",s:"7 feet tall",d:"2026",img:"images/childhood-drawing.jpg",r:"3/4",room:2},
-  {t:"Installation Walkthrough",m:"Video tour of the installation, with sound and synchronized lighting",s:"10 minutes 45 seconds",d:"2026",img:"images/film-thumbnail.jpg",r:"2576/1714",film:true,room:3}
+  {t:"Installation Walkthrough",m:"Video tour of the installation, with sound and synchronized lighting",s:"10 minutes 45 seconds",d:"2026",img:"images/film-thumbnail.jpg",r:"2576/1714",film:YT("t217GE5oMXE"),room:3}
 ];
 const PRACTICE = [
   {t:"The Heaviest Chains Are the Ones That We Forge in Our Own Minds",m:"Digital collage of scanned hand lettering on paper",s:"A3",d:"2024",img:"images/lettering.jpg",r:"1822/2576",room:4},
   {t:"You Are Your Own Adversary",m:"Cardboard, mirror, wood, fabric, foam sheet",s:"3.5 feet tall",d:"2024",img:"images/you-are-your-own-adversary.jpg",r:"1753/2576",room:4},
   {t:"Hidden Self",m:"Cloth, duct tape, wool, mannequin head, wig, gloves, shoes, lino prints, acrylic paint, chart paper",s:"5 feet tall",d:"2024",img:"images/hidden-self.jpg",r:"1595/2576",room:4},
   {t:"Defective Piece",m:"Lino print",s:"A3",d:"2024",img:"images/defective-piece.jpg",r:"2576/1978",room:5},
-  {t:"Mixed Media Animation",m:"Mixed media animation",s:"5 seconds, looped",d:"2024",video:"images/mixed-media-animation.mp4",img:"images/mixed-media-animation.jpg",r:"16/9",room:5}
+  {t:"Mixed Media Animation",m:"Mixed media animation",s:"5 seconds, looped",d:"2024",video:"images/mixed-media-animation.mp4",img:"images/mixed-media-animation.jpg",r:"16/9",room:5},
+  {t:"Ampersand Volume II",m:"Stop motion animation, made for Rohama Malik and The Peepul Press",s:"49 seconds",d:"2026",img:"images/ampersand-stop-motion.jpg",r:"4/3",film:IG("DgFevLkI2eh"),ig:true,room:6}
 ];
 /* ---------- */
 const WORKS=[...INSTALL,...PRACTICE];
@@ -398,7 +402,7 @@ function show(i,from){
   st.innerHTML=w.video
     ?`<div class="lens">${vid(w)}<button type="button" class="vt"></button></div>`
     :w.film
-    ?(VIDEO_SRC?`<iframe src="${VIDEO_SRC}${VIDEO_SRC.includes('?')?'&':'?'}autoplay=1" title="${w.t}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`:`<div class="poster" style="--ar:${ar(w)}"><img src="${w.img}" alt="${w.t}">${PLAY}</div>`)
+    ?(typeof w.film==="string"?`<iframe${w.ig?' class="ig" scrolling="no"':''} src="${w.film}" title="${w.t}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`:`<div class="poster" style="--ar:${ar(w)}"><img src="${w.img}" alt="${w.t}">${PLAY}</div>`)
     :`<div class="lens">${w.img?`<img src="${w.img}" alt="${w.t}" style="${v}">`:`<div class="ph" style="${v}">Image goes here</div>`}${cur<INSTALL.length?'<i class="beam"></i><i class="flick"></i><i class="bulb"></i>':''}</div>`;
   if(w.video)loopVideo(st.querySelector('video'),st.querySelector('.vt'));
   d.querySelector('.cap').innerHTML=`<h2>${w.t}</h2><p>${lines(w)}</p>`;
@@ -432,6 +436,12 @@ function fit(){
   const a=parseFloat(st.style.getPropertyValue('--ar'))||.75;
   m.style.width=Math.max(140,Math.min(innerWidth-32,(inn.clientHeight-used)*a))+'px'}
 addEventListener('resize',()=>{if(d.open)fit()});
+/* Instagram's player says how tall it needs to be; size it to that so nothing is cut off or left empty */
+addEventListener('message',e=>{
+  if(!/^https:\/\/www\.instagram\.com$/.test(e.origin))return;
+  let m=e.data;try{if(typeof m==='string')m=JSON.parse(m)}catch(_){return}
+  const f=st.querySelector('iframe.ig'),h=m&&m.type==='MEASURE'&&m.details&&+m.details.height;
+  if(f&&h>100)f.style.height=h+'px'});
 ['fullscreenchange','webkitfullscreenchange'].forEach(n=>document.addEventListener(n,()=>{label();if(!fsEl())resetZ()}));
 st.dataset.tip=touch?'Pinch to zoom · tap to exit':'Scroll to zoom · click to exit';
 
