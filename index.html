@@ -235,7 +235,7 @@ body.studio-on .head{opacity:1;transform:none}
   <small>You can also drag with your finger.</small>
 </div>
 
-<section class="hero"><div><h1>I’m still someone who <em>could have.</em></h1><p class="sub done"><span class="sr">An immersive installation on self-sabotaging behaviour</span><span id="out" aria-hidden="true">An immersive installation on self-sabotaging behaviour</span></p></div></section>
+<section class="hero"><div><h1>I’m still someone who <em>could have.</em></h1></div></section>
 <div id="a" aria-label="Installation"></div>
 <section class="studio"><h2 class="head">Other work</h2><div id="b" aria-label="Other work"></div><footer><span>Eisha Faisal</span><a href="mailto:eisha.faisal02@gmail.com">eisha.faisal02@gmail.com</a></footer></section>
 
@@ -400,8 +400,6 @@ if(touch){
 const lb=document.getElementById('lights'),ls_=document.getElementById('lstate');
 lb.onclick=()=>{const on=document.body.classList.toggle('lit');lt=on?1:0;ls_.textContent=on?'off':'on'};
 
-/* subheading: plain, still text (no typing), so the blinking cursor is switched off */
-document.querySelector(".sub").classList.add("done");
 
 /* detail view: the piece lifts out of the dark, flickers on like the installation lights, and the light becomes a lens */
 const d=document.getElementById('d'),st=d.querySelector('.stage');let cur=0;
